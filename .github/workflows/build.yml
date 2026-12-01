@@ -17,22 +17,25 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
-      - name: Instalar PyInstaller
+      - name: Comprobar archivos
+        run: Get-ChildItem -Recurse -Filter *.py
+
+      - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
-          pip install pyinstaller
+          python -m pip install pyinstaller
 
-      - name: Generar ejecutable
+      - name: Compilar EXE
         run: |
-          pyinstaller --onefile --windowed --name MiAplicacion interfaz.py
+          python -m PyInstaller --clean --onefile --windowed --name Aplicacion interfaz.py
 
-      - name: Subir ejecutable
+      - name: Subir EXE
         uses: actions/upload-artifact@v4
         with:
-          name: MiAplicacion
-          path: dist/MiAplicacion.exe
+          name: Aplicacion
+          path: dist/Aplicacion.exe
           if-no-files-found: error
